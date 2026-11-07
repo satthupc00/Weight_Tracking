@@ -33,6 +33,7 @@ const out = html
   .replace('<script src="seed-data.js"></script>', () => `<script>\n${seed}\n</script>`)
   .replace('<script src="app.js"></script>', () => `<script>\n${js}\n</script>`)
   .replace('<script src="firebase-config.js"></script>', () => `<script>\n${fs.readFileSync('www/firebase-config.js', 'utf8')}\n</script>`)
+  .replace('src="icon.png"', () => `src="data:image/png;base64,${fs.readFileSync('www/icon.png').toString('base64')}"`)
   .replace('<script src="sync.js"></script>', () => `<script>\n${fs.readFileSync('www/sync.js', 'utf8')}\n</script>`);
 
 fs.writeFileSync('dist/preview.html', out);

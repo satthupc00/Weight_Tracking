@@ -39,7 +39,8 @@ weight-tracking/
 ├── www/                 <- mã nguồn web (index.html, styles.css, app.js) — sửa ở đây
 ├── android/              <- project Android native do Capacitor tạo (mở bằng Android Studio)
 ├── dist/preview.html     <- bản xem trước độc lập, đã nạp sẵn dữ liệu CSV thật của bạn để xem thử
-├── icon-assets/          <- file .svg gốc của icon app (để sửa lại nếu muốn đổi icon)
+├── icon-assets/          <- icon-1024.png: logo app (đã bỏ nền, nền trong suốt)
+├── design/icon/          <- source-logo.png = ảnh logo gốc Mondiro gửi, tach-nen.py = script tách nền + tách lớp icon
 ├── resources/            <- icon.png/icon-foreground.png/icon-background.png dùng để tạo icon Android
 ├── capacitor.config.ts
 └── package.json
@@ -65,19 +66,11 @@ không dùng React/framework, chỉ HTML/CSS/JS thuần nên dễ đọc và s�
 `npx cap sync android` để đồng bộ vào project Android trước khi build lại.
 
 ## Đổi icon app
-Icon hiện tại (mặt đồng hồ cân cơ màu ngà, kim đỏ dày, vạch xanh = mục tiêu, nền xanh navy) đã được tạo sẵn và
-áp vào project Android rồi (kể cả màn chờ lúc mở app, nền navy) — không cần làm gì thêm để build. Nếu sau này muốn đổi icon khác:
-1. Sửa hoặc thay 3 file trong `icon-assets/` (`icon-full.svg` = icon đầy đủ có nền, `icon-foreground.svg`
-   = chỉ hình vẽ (nền trong suốt, để trong vùng an toàn ở giữa), `icon-background.svg` = chỉ nền), hoặc
-   thay thẳng bằng ảnh thiết kế riêng của bạn.
-2. Xuất ra PNG 1024×1024 (nếu sửa từ .svg, có thể dùng https://svgtopng.com hoặc bất kỳ công cụ nào),
-   đặt đè vào `resources/icon.png`, `resources/icon-foreground.png`, `resources/icon-background.png`.
-3. Chạy:
-   ```
-   npx capacitor-assets generate --android
-   npx cap sync android
-   ```
-   rồi build lại APK như bình thường.
+Icon hiện tại là logo Mondiro gửi (cân sức khoẻ trắng + thước dây vàng trên ô xanh chuyển màu), đã bỏ nền tối bên ngoài.
+Đã áp vào: icon Android (adaptive: lớp nền = dải xanh chuyển màu, lớp trước = cân + thước dây, để launcher tự cắt
+theo hình tròn/bo góc), icon kiểu cũ, màn chờ lúc mở app (nền navy) và logo nhỏ trên thanh tiêu đề trong app.
+Muốn đổi logo khác: đưa ảnh mới cho Claude, hoặc thay `design/icon/source-logo.png` rồi chạy lại `design/icon/tach-nen.py`
+(cần Python + Pillow + numpy + scipy) và xuất lại các file trong `android/app/src/main/res/mipmap-*`, `resources/`, `www/icon.png`.
 
 ## Ghi chú
 - Mục tiêu cân nặng và chiều cao đang để trống mặc định — vào tab Cài đặt để nhập cho đúng với bạn.
