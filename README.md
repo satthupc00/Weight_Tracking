@@ -1,4 +1,4 @@
-# Weight Tracking (Created by Mondiro)
+# M Weight Tracking (Created by Mondiro)
 
 Ứng dụng theo dõi cân nặng cho Android, tối ưu cho Samsung Z Fold 7. Xây bằng
 Capacitor (web app đóng gói native) — cùng cách làm với app "Money Tracking".

@@ -1,7 +1,7 @@
 {
   "name": "weight-tracking",
   "version": "1.0.0",
-  "description": "Weight Tracking - Android app (Created by Mondiro)",
+  "description": "M Weight Tracking - Android app (Created by Mondiro)",
   "scripts": {
     "sync": "cap sync android",
     "open": "cap open android",

@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 # Mỗi lần push lên main: build APK (số build = github.run_number) rồi đăng lên
-# GitHub Releases của chính repo này (repo public). App đã cài sẽ tự thấy bản mới khi mở.
+# GitHub Releases của chính repo này (repo public). App đã cài thấy bản mới khi bấm "Kiểm tra cập nhật".
 env:
   # Repo phát hành CŨ — chỉ dùng tạm để các app đời cũ (đang hỏi repo này) nhận được bản chuyển tiếp.
   # Khi mọi máy đã cập nhật: xoá repo này + xoá secret RELEASES_TOKEN là xong, bước tương ứng tự bỏ qua.
@@ -104,7 +104,7 @@ jobs:
           gh release create "build-$BUILD" WeightTracking.apk \
             --repo "${{ github.repository }}" \
             --target "${{ github.sha }}" \
-            --title "Weight Tracking 1.0.$BUILD" \
+            --title "M Weight Tracking 1.0.$BUILD" \
             --notes "$NOTES" \
             --latest
           # Repo public: chỉ giữ bản phát hành MỚI NHẤT (app chỉ cần bản mới nhất để cập nhật),
@@ -124,7 +124,7 @@ jobs:
           if [ -n "$OLD_TOKEN" ]; then
             GH_TOKEN="$OLD_TOKEN" gh release create "build-$BUILD" WeightTracking.apk \
               --repo "$OLD_RELEASES_REPO" \
-              --title "Weight Tracking 1.0.$BUILD" \
+              --title "M Weight Tracking 1.0.$BUILD" \
               --notes "$NOTES" \
               --latest \
               || echo "::warning::Không đăng được vào repo cũ $OLD_RELEASES_REPO (đã xoá?). Có thể xoá secret RELEASES_TOKEN."

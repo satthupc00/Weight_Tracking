@@ -1,4 +1,4 @@
-# Weight Tracking — ghi chú cho Claude
+# M Weight Tracking — ghi chú cho Claude
 
 App Android (Capacitor, HTML/CSS/JS thuần trong `www/`) của Mondiro, tối ưu Samsung Z Fold 7. Theo skill `m-skill`.
 
@@ -8,7 +8,7 @@ App Android (Capacitor, HTML/CSS/JS thuần trong `www/`) của Mondiro, tối �
   1. Commit có `[skip ci]` trong tiêu đề rồi `git push origin HEAD:main`
      (build do push của Claude kích hoạt bị GitHub từ chối tạo release: "HTTP 403 Resource not accessible by integration").
   2. Chạy workflow bằng tay: GitHub MCP `actions_run_trigger` → `run_workflow`, `workflow_id: build.yml`, `ref: main`
-     → build APK + đăng Release `build-N` → app trên máy tự báo cập nhật. Đợi ~4 phút rồi kiểm tra release mới.
+     → build APK + đăng Release `build-N` → app trên máy thấy bản mới khi bấm "Kiểm tra cập nhật" (app không tự kiểm tra, không tự báo: đừng thêm lại). Đợi ~4 phút rồi kiểm tra release mới.
   Khi người dùng tự merge PR thì push đó tự build + phát hành như bình thường.
   Nếu người dùng nói "lần này để mình duyệt" thì tạo PR như cũ.
 - Mỗi lần giao bản mới: gửi `WeightTracking-preview.html` (từ `node build_preview.js` → `dist/preview.html`) + zip source.

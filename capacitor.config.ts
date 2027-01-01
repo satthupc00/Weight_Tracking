@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.mondiro.weight',
-  appName: 'Weight Tracking',
+  appName: 'M Weight Tracking',
   webDir: 'www'
 };
 

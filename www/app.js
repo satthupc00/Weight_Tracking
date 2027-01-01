@@ -1,5 +1,5 @@
 // ===================================================================
-// Weight Tracking — vanilla JS core (no framework, no build step)
+// M Weight Tracking — vanilla JS core (no framework, no build step)
 // Created by Mondiro
 // ===================================================================
 
@@ -1229,7 +1229,7 @@ function showScreen(name) {
   settingsScreen.classList.toggle('active', name === 'settings');
   navChart.classList.toggle('on', name === 'chart');
   navSettings.classList.toggle('on', name === 'settings');
-  document.getElementById('topTitle').textContent = name === 'settings' ? 'Cài đặt' : 'Weight Tracking';
+  document.getElementById('topTitle').textContent = name === 'settings' ? 'Cài đặt' : 'M Weight Tracking';
   document.getElementById('todayLabel').style.visibility = name === 'chart' ? 'visible' : 'hidden';
   if (name === 'chart') { requestAnimationFrame(resizeCanvas); }
 }
@@ -1316,7 +1316,7 @@ document.getElementById('exportBtn').addEventListener('click', async () => {
       // không tồn tại dưới Capacitor.Plugins ở JS thuần — dùng thẳng chuỗi 'CACHE'.
       const res = await Filesystem.writeFile({ path: filename, data: csv, directory: 'CACHE', encoding: 'utf8' });
       if (window.Capacitor.Plugins.Share) {
-        await window.Capacitor.Plugins.Share.share({ title: 'Weight Tracking data', url: res.uri, dialogTitle: 'Chia sẻ file CSV' });
+        await window.Capacitor.Plugins.Share.share({ title: 'M Weight Tracking data', url: res.uri, dialogTitle: 'Chia sẻ file CSV' });
       } else {
         alert('Đã lưu file CSV vào bộ nhớ đệm của app, nhưng thiếu plugin Share để chia sẻ ra ngoài.');
       }
@@ -1334,7 +1334,7 @@ document.getElementById('exportBtn').addEventListener('click', async () => {
     try {
       const file = new File([blob], filename, { type: 'text/csv' });
       if (navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title: 'Weight Tracking data' });
+        await navigator.share({ files: [file], title: 'M Weight Tracking data' });
         return;
       }
     } catch (e) { /* rơi xuống cách tải file bên dưới */ }
@@ -1658,7 +1658,6 @@ document.getElementById('noteSaveBtn').addEventListener('click', () => {
 // "build-<số build>"; app so số build đó với versionCode đang cài.
 // ===================================================================
 const UPDATE_REPO = 'satthupc00/Weight_Tracking';
-const UPDATE_SKIP_KEY = 'wt_update_skip_v1';
 const updateOverlay = document.getElementById('updateOverlay');
 const updateTitle = document.getElementById('updateTitle');
 const updateText = document.getElementById('updateText');
@@ -1678,7 +1677,7 @@ async function fetchLatestRelease() {
   const m = /^build-(\d+)$/.exec(rel.tag_name || '');
   const apk = (rel.assets || []).find(a => /\.apk$/i.test(a.name));
   if (!m || !apk) return null;
-  return { build: parseInt(m[1], 10), name: rel.name || rel.tag_name, notes: (rel.body || '').trim(), url: apk.browser_download_url };
+  return { build: parseInt(m[1], 10), name: rel.name || rel.tag_name, url: apk.browser_download_url };
 }
 
 function showUpdateSheet(title, text, canUpdate) {
@@ -1690,10 +1689,10 @@ function showUpdateSheet(title, text, canUpdate) {
   updateOverlay.classList.add('active');
 }
 
-async function checkForUpdate(manual) {
+async function checkForUpdate() {
   const updater = appUpdater();
   if (!updater) {
-    if (manual) alert('Chỉ kiểm tra cập nhật được trong app Android đã cài.');
+    alert('Chỉ kiểm tra cập nhật được trong app Android đã cài.');
     return;
   }
   try {
@@ -1701,23 +1700,20 @@ async function checkForUpdate(manual) {
     appVersionLabel.textContent = 'v' + cur.versionName;
     const latest = await fetchLatestRelease();
     if (!latest || latest.build <= cur.versionCode) {
-      if (manual) showUpdateSheet('Đã là bản mới nhất', `Bạn đang dùng bản ${cur.versionName}.`, false);
+      showUpdateSheet('Đã là bản mới nhất', `Bạn đang dùng bản ${cur.versionName}.`, false);
       return;
     }
-    // Đã bấm "Để sau" cho đúng bản này thì không tự hỏi lại (vẫn kiểm tra tay được).
-    if (!manual && localStorage.getItem(UPDATE_SKIP_KEY) === String(latest.build)) return;
     pendingUpdate = latest;
     showUpdateSheet('Có bản cập nhật mới',
-      `Bản mới: ${latest.name}\nĐang dùng: ${cur.versionName}` + (latest.notes ? `\n\n${latest.notes}` : '') +
+      `Bản mới: ${latest.name}\nĐang dùng: ${cur.versionName}` +
       '\n\nDữ liệu cân nặng vẫn được giữ nguyên.', true);
   } catch (e) {
-    if (manual) alert('Không kiểm tra được bản mới (kiểm tra kết nối mạng).\n' + (e && e.message ? e.message : e));
+    alert('Không kiểm tra được bản mới (kiểm tra kết nối mạng).\n' + (e && e.message ? e.message : e));
   }
 }
 
-document.getElementById('checkUpdateBtn').addEventListener('click', () => checkForUpdate(true));
+document.getElementById('checkUpdateBtn').addEventListener('click', () => checkForUpdate());
 document.getElementById('updateLaterBtn').addEventListener('click', () => {
-  if (pendingUpdate) localStorage.setItem(UPDATE_SKIP_KEY, String(pendingUpdate.build));
   pendingUpdate = null;
   updateOverlay.classList.remove('active');
 });
@@ -1777,4 +1773,5 @@ resizeCanvas();
 })();
 // font đóng gói tải xong → vẽ lại biểu đồ cho đúng font số
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => drawChart());
-checkForUpdate(false);
+// chỉ hiện số phiên bản đang dùng; kiểm tra bản mới khi người dùng bấm nút
+if (appUpdater()) appUpdater().getVersion().then(v => { appVersionLabel.textContent = 'v' + v.versionName; }).catch(() => {});
